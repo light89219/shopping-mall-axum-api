@@ -1,0 +1,31 @@
+# Rust
+/target
+**/*.rs.bk
+*.pdb
+
+# Cargo
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+shopping_mall.db*
+
+# Environment
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
