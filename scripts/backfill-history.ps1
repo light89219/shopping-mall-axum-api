@@ -40,7 +40,7 @@
 [CmdletBinding()]
 param(
     [string]$StartDate = "2025-10-02",
-    [string]$EndDate   = "2025-12-26",
+    [string]$EndDate   = "2025-11-26",
     [int]$Seed         = 40,
     [string]$TzOffset  = "-0300",
     [switch]$DryRun,
@@ -180,92 +180,53 @@ $CommitQueue = @(
         Paths   = @(".gitignore")
     }
     @{
-        Message = "docs: add colored-rs README"
+        Message = "docs: add project README"
         Paths   = @("README.md")
         SkipIf  = "tracked:README.md"
     }
     @{
-        Message = "chore: add MPL-2.0 license"
-        Paths   = @("LICENSE")
+        Message = "docs: add quickstart guide"
+        Paths   = @("QUICKSTART.md")
     }
     @{
         Message = "chore: add crate manifest"
         Paths   = @("Cargo.toml")
     }
-
     @{
-        Message = "feat: add ANSI color enum and escape sequences"
-        Paths   = @("src/color.rs")
+        Message = "feat: add axum bootstrap and application entrypoint"
+        Paths   = @("src/main.rs")
     }
     @{
-        Message = "feat: add Style bitmask and builder helpers"
-        Paths   = @("src/style.rs")
+        Message = "feat: add request and response DTO contracts"
+        Paths   = @("src/dto")
     }
     @{
-        Message = "feat: add CLICOLOR, NO_COLOR, and Windows VT control"
-        Paths   = @("src/control.rs")
+        Message = "feat: add domain models for shop entities"
+        Paths   = @("src/models")
     }
     @{
-        Message = "feat: add CustomColor and truecolor tuple support"
-        Paths   = @("src/customcolors.rs")
+        Message = "feat: add handlers for auth, catalog, cart, and orders"
+        Paths   = @("src/handlers")
     }
     @{
-        Message = "feat: add no-color formatting trait"
-        Paths   = @("src/formatters.rs")
+        Message = "feat: add route registration module"
+        Paths   = @("src/routes")
     }
     @{
-        Message = "feat: add ColoredString and Colorize trait"
-        Paths   = @("src/lib.rs")
+        Message = "feat: add auth middleware module"
+        Paths   = @("src/middleware")
     }
     @{
-        Message = "feat: implement ColoredString as std::error::Error"
-        Paths   = @("src/error.rs")
+        Message = "feat: add JWT and password utility helpers"
+        Paths   = @("src/utils")
     }
     @{
-        Message = "test: add insta snapshot fixtures"
-        Paths   = @("src/snapshots")
-    }
-
-    @{
-        Message = "example: add minimal Colorize demo"
-        Paths   = @("examples/most_simple.rs")
+        Message = "test: add API smoke test script"
+        Paths   = @("test_api.py")
     }
     @{
-        Message = "example: add custom and dynamic color demos"
-        Paths   = @("examples/custom_colors.rs", "examples/dynamic_colors.rs")
-    }
-    @{
-        Message = "example: add nested styling demo"
-        Paths   = @("examples/nested_colors.rs")
-    }
-    @{
-        Message = "example: add terminal control demo"
-        Paths   = @("examples/control.rs")
-    }
-    @{
-        Message = "example: add ColoredString as Error demo"
-        Paths   = @("examples/as_error.rs")
-    }
-
-    @{
-        Message = "test: add ansi_term compatibility suite"
-        Paths   = @("tests")
-    }
-    @{
-        Message = "docs: add changelog"
-        Paths   = @("CHANGELOG.md")
-    }
-    @{
-        Message = "ci: add Dockerfile for reproducible builds"
-        Paths   = @("Dockerfile")
-    }
-    @{
-        Message = "chore: add gitattributes and blame-ignore revs"
-        Paths   = @(".gitattributes", ".git-blame-ignore-revs")
-    }
-    @{
-        Message = "chore: add Cargo.lock for dev dependency pinning"
-        Paths   = @("Cargo.lock")
+        Message = "test: add end-to-end flow script"
+        Paths   = @("test_flow.sh")
     }
     @{
         Message = "chore: add backfill history script"
